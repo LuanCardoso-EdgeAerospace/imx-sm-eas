@@ -41,6 +41,7 @@
 #include "sm.h"
 #include "brd_sm.h"
 #include "lmm.h"
+#include "brd_sm_ddrciecc.h"
 
 /* Local defines */
 
@@ -59,7 +60,7 @@
 /* Set a control value                                                      */
 /*--------------------------------------------------------------------------*/
 int32_t BRD_SM_ControlSet(uint32_t ctrlId, uint32_t numVal,
-    const uint32_t *val)
+                          const uint32_t *val)
 {
     int32_t status = SM_ERR_SUCCESS;
 
@@ -70,6 +71,14 @@ int32_t BRD_SM_ControlSet(uint32_t ctrlId, uint32_t numVal,
         if (ctrlId < DEV_SM_NUM_CTRL)
         {
             status = DEV_SM_ControlSet(ctrlId, numVal, val);
+        }
+        else if (ctrlId == BRD_SM_CTRL_DDRC_SEL)
+        {
+            status = BRD_SM_ControlSetDDRC_sel(ctrlId, numVal, val);
+        }
+        else if (ctrlId == BRD_SM_CTRL_DDRC_ACC)
+        {
+            status = BRD_SM_ControlSetDDRC_acc(ctrlId, numVal, val);
         }
         else
         {
@@ -119,12 +128,20 @@ int32_t BRD_SM_ControlGet(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn)
                 }
 
                 *numRtn = 1U;
-                rtn[0] = (((uint32_t) data) >> shift) & 0x1UL;
+                rtn[0] = (((uint32_t)data) >> shift) & 0x1UL;
             }
             else
             {
                 status = SM_ERR_HARDWARE_ERROR;
             }
+        }
+        else if (ctrlId == BRD_SM_CTRL_DDRC_SEL)
+        {
+            status = BRD_SM_ControlGetDDRC_sel(ctrlId, numRtn, rtn);
+        }
+        else if (ctrlId == BRD_SM_CTRL_DDRC_ACC)
+        {
+            status = BRD_SM_ControlGetDDRC_acc(ctrlId, numRtn, rtn);
         }
         else
         {
