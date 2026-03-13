@@ -8,36 +8,32 @@ volatile uint32_t *ddrc = (uint32_t *)BASEADDR;
 #define DDRC_MAX_OFFSET (0x125C)
 volatile uint32_t regSel = 0;
 
+int32_t BRD_SM_ControlSetDDRCsel(uint32_t ctrlId, uint32_t numVal, const uint32_t *val){
+    if (val[0] > DDRC_MAX_OFFSET){
+        return SM_ERR_NOT_SUPPORTED;
+    }
+    //todo: more robust validation is needed.
+    regSel = val[0];
+    return SM_ERR_SUCCESS;
+}
+
+int32_t BRD_SM_ControlGetDDRCsel(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn){
+    numRtn[0] = 1;
+    rtn[0] = regSel;
+    return SM_ERR_SUCCESS;
+}
+
+
 int32_t BRD_SM_ControlSetDDRC(uint32_t ctrlId, uint32_t numVal, const uint32_t *val)
 {
-    const struct ddrcOp *op = (const struct ddrcOp *)val;
-    if (op->regOffset > DDRC_MAX_OFFSET)
-    {
-        return SM_ERR_INVALID_PARAMETERS;
-    }
-
-    if (op->op == select)
-    {
-        regSel = op->regOffset;
-    }
-    else if (op->op == set)
-    {
-        Write32(BASEADDR + op->regOffset, op->value);
-    }
-    else
-    {
-        return SM_ERR_INVALID_PARAMETERS;
-    }
-
+    Write32(BASEADDR+regSel, val[0]);
     return SM_ERR_SUCCESS;
 }
 
 int32_t BRD_SM_ControlGetDDRC(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn)
 {
-    struct ddrcOp *op = (struct ddrcOp *)rtn;
-    *numRtn = sizeof(struct ddrcOp) / sizeof(uint32_t);
-    op->regOffset = regSel;
-    op->value = Read32(BASEADDR + regSel);
+    numRtn[0]=1;
+    rtn[0]=Read32(BASEADDR+regSel);
     return SM_ERR_SUCCESS;
 }
 
@@ -60,6 +56,7 @@ int32_t BRD_SM_ControlGetDDRC(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn)
 #define CAPTURE_EXT_ADDRESS_OFF (0x1154)
 #define ERR_SBE_OFF (0x1158)
 
+#if 0
 // Validations are done on the client side,
 int32_t BRD_SM_ControlSetDDRC_poison(uint32_t ctrlId, uint32_t numVal, const uint32_t *val)
 {
@@ -92,10 +89,10 @@ int32_t BRD_SM_ControlSetDDRC_poison(uint32_t ctrlId, uint32_t numVal, const uin
 
     return SM_ERR_SUCCESS;
 }
+#endif
 
 int32_t BRD_SM_ControlGetDDRC_poison(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn)
 {
-    // todo
     numRtn[0] = sizeof(struct ddrPoisoning) / sizeof(uint32_t);
 
     struct ddrPoisoning *data = (struct ddrPoisoning *)rtn;

@@ -67,7 +67,7 @@
 /** @} */
 
 /*! Number of board controls */
-#define BRD_SM_NUM_CTRL  10UL
+#define BRD_SM_NUM_CTRL  11UL
 
 /*! Total number of controls */
 #define SM_NUM_CTRL  (DEV_SM_NUM_CTRL + BRD_SM_NUM_CTRL)
@@ -84,8 +84,9 @@
 #define BRD_SM_CTRL_TEST        (DEV_SM_NUM_CTRL + 5U)  /*!< Test */
 #define BRD_SM_CTRL_PCA2131     (DEV_SM_NUM_CTRL + 6U)  /*!< PCA2131 raw access */
 #define BRD_SM_CTRL_TEST_A      (DEV_SM_NUM_CTRL + 7U)  /*!< Test action */
-#define BRD_SM_CTRL_DDRC_POISON    (DEV_SM_NUM_CTRL + 8U)  /*!< Interfacing with the DDRC iECC(register select) */
-#define BRD_SM_CTRL_DDRC_ACC    (DEV_SM_NUM_CTRL + 9U)  /*!< Interfacing with the DDRC iECC(register access)*/
+#define BRD_SM_CTRL_DDRC_ACC    (DEV_SM_NUM_CTRL + 8U)  /*!< Interfacing with the DDRC iECC(register access)*/
+#define BRD_SM_CTRL_DDRC_SEL    (DEV_SM_NUM_CTRL + 9U)  /*!< Interfacing with the DDRC iECC(register selection)*/
+#define BRD_SM_CTRL_DDRC_POISON (DEV_SM_NUM_CTRL + 10U) /*!< Interfacing with the DDRC iECC(getterf for poisoning) */
 /** @} */
 
 /* Types */

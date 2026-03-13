@@ -26,10 +26,10 @@
         err_sbe;
  };
 
- /*Set up the DDRC with parameters for DDR poisoning
- By definition the SM cannot touch the dram regions reserved to the a53, so a memory
- write operation to the target address needs to be initiated by the kernel*/
- int32_t BRD_SM_ControlSetDDRC_poison(uint32_t ctrlId, uint32_t numVal, const uint32_t *val);
+//  /*Set up the DDRC with parameters for DDR poisoning
+//  By definition the SM cannot touch the dram regions reserved to the a53, so a memory
+//  write operation to the target address needs to be initiated by the kernel*/
+//  int32_t BRD_SM_ControlSetDDRC_poison(uint32_t ctrlId, uint32_t numVal, const uint32_t *val);
 
  /* Reads back the contenta of the DDRC and returns as a struct */
  int32_t BRD_SM_ControlGetDDRC_poison(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn);
@@ -50,6 +50,12 @@
 
  /*returns the offset and the value of a register previouslly selected*/
  int32_t BRD_SM_ControlGetDDRC(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn);
+
+  /*sets a register to a value, or selects a register for the get function*/
+ int32_t BRD_SM_ControlSetDDRCsel(uint32_t ctrlId, uint32_t numVal, const uint32_t *val);
+
+ /*returns the offset and the value of a register previouslly selected*/
+ int32_t BRD_SM_ControlGetDDRCsel(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn);
 
 #endif
 
