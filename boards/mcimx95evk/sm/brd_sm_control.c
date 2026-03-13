@@ -72,13 +72,13 @@ int32_t BRD_SM_ControlSet(uint32_t ctrlId, uint32_t numVal,
         {
             status = DEV_SM_ControlSet(ctrlId, numVal, val);
         }
-        else if (ctrlId == BRD_SM_CTRL_DDRC_SEL)
+        else if (ctrlId == BRD_SM_CTRL_DDRC_POISON)
         {
-            status = BRD_SM_ControlSetDDRC_sel(ctrlId, numVal, val);
+            status = BRD_SM_ControlSetDDRC_poison(ctrlId, numVal, val);
         }
         else if (ctrlId == BRD_SM_CTRL_DDRC_ACC)
         {
-            status = BRD_SM_ControlSetDDRC_acc(ctrlId, numVal, val);
+            status = BRD_SM_ControlSetDDRC(ctrlId, numVal, val);
         }
         else
         {
@@ -135,13 +135,13 @@ int32_t BRD_SM_ControlGet(uint32_t ctrlId, uint32_t *numRtn, uint32_t *rtn)
                 status = SM_ERR_HARDWARE_ERROR;
             }
         }
-        else if (ctrlId == BRD_SM_CTRL_DDRC_SEL)
+        else if (ctrlId == BRD_SM_CTRL_DDRC_POISON)
         {
-            status = BRD_SM_ControlGetDDRC_sel(ctrlId, numRtn, rtn);
+            status = BRD_SM_ControlGetDDRC_poison(ctrlId, numRtn, rtn);
         }
         else if (ctrlId == BRD_SM_CTRL_DDRC_ACC)
         {
-            status = BRD_SM_ControlGetDDRC_acc(ctrlId, numRtn, rtn);
+            status = BRD_SM_ControlGetDDRC(ctrlId, numRtn, rtn);
         }
         else
         {

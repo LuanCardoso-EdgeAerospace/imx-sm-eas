@@ -75,7 +75,7 @@
         .cpuPerms[DEV_SM_CPU_M7P] = SM_SCMI_PERM_ALL, \
         .ctrlPerms[BRD_SM_CTRL_BUTTON] = SM_SCMI_PERM_NOTIFY, \
         .ctrlPerms[BRD_SM_CTRL_DDRC_ACC] = SM_SCMI_PERM_ALL, \
-        .ctrlPerms[BRD_SM_CTRL_DDRC_SEL] = SM_SCMI_PERM_ALL, \
+        .ctrlPerms[BRD_SM_CTRL_DDRC_POISON] = SM_SCMI_PERM_ALL, \
         .ctrlPerms[BRD_SM_CTRL_PCA2131] = SM_SCMI_PERM_ALL, \
         .ctrlPerms[BRD_SM_CTRL_TEST] = SM_SCMI_PERM_ALL, \
         .ctrlPerms[BRD_SM_CTRL_TEST_A] = SM_SCMI_PERM_ALL, \
@@ -313,7 +313,7 @@
         .ctrlPerms[BRD_SM_CTRL_BT_WAKE] = SM_SCMI_PERM_NOTIFY, \
         .ctrlPerms[BRD_SM_CTRL_BUTTON] = SM_SCMI_PERM_NOTIFY, \
         .ctrlPerms[BRD_SM_CTRL_DDRC_ACC] = SM_SCMI_PERM_ALL, \
-        .ctrlPerms[BRD_SM_CTRL_DDRC_SEL] = SM_SCMI_PERM_ALL, \
+        .ctrlPerms[BRD_SM_CTRL_DDRC_POISON] = SM_SCMI_PERM_ALL, \
         .ctrlPerms[BRD_SM_CTRL_PCIE1_WAKE] = SM_SCMI_PERM_NOTIFY, \
         .ctrlPerms[BRD_SM_CTRL_PCIE2_WAKE] = SM_SCMI_PERM_NOTIFY, \
         .ctrlPerms[BRD_SM_CTRL_SD3_WAKE] = SM_SCMI_PERM_NOTIFY, \
